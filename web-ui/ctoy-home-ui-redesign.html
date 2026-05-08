@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>中外玩具网 - 首页 UI 优化稿</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #1769ff;
+      --primary-light: #ebf2ff;
+      --line: #e5e7eb;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.45;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1600px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      background: linear-gradient(90deg, #0e2f7c, #1769ff 56%, #45a2ff);
+      color: #fff;
+      padding: 10px 0;
+      font-size: 14px;
+    }
+
+    .topbar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(8px);
+    }
+
+    .header__inner {
+      display: grid;
+      grid-template-columns: 230px 1fr auto;
+      align-items: center;
+      gap: 20px;
+      min-height: 86px;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #0e2f7c;
+    }
+
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 10px 10px 10px 16px;
+      background: #fafafa;
+    }
+
+    .search input {
+      border: 0;
+      outline: 0;
+      flex: 1;
+      min-width: 0;
+      font-size: 15px;
+      background: transparent;
+    }
+
+    .search button {
+      border: 0;
+      background: var(--primary);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .header__cta {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid #cfe0ff;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .nav {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav__list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .nav__item {
+      padding: 8px 14px;
+      border-radius: 999px;
+      color: #374151;
+      font-size: 15px;
+      transition: 0.2s ease;
+    }
+
+    .nav__item.active,
+    .nav__item:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .section {
+      margin-top: 24px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid #edf2f7;
+    }
+
+    .hero__feature {
+      min-height: 370px;
+      padding: 28px;
+      background: linear-gradient(130deg, #0e2f7c, #1769ff 58%, #4ab0ff);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .hero__feature::before {
+      content: "";
+      position: absolute;
+      inset: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 16px;
+      z-index: -1;
+    }
+
+    .hero__tag {
+      display: inline-block;
+      font-size: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+      padding: 4px 10px;
+      margin-bottom: 12px;
+    }
+
+    .hero__title {
+      margin: 0;
+      font-size: 34px;
+      line-height: 1.25;
+      max-width: 840px;
+    }
+
+    .hero__meta {
+      margin-top: 14px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .side-list {
+      padding: 20px;
+    }
+
+    .section-title {
+      margin: 0 0 16px;
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .news-item {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      margin-bottom: 10px;
+      transition: 0.2s ease;
+    }
+
+    .news-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .news-item:hover {
+      border-color: #bcd2ff;
+      transform: translateY(-2px);
+    }
+
+    .news-item h4 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      line-height: 1.35;
+    }
+
+    .news-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      padding: 20px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 13px;
+      color: #1f3a8a;
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+    }
+
+    .business-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .business-list li {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px dashed var(--line);
+      font-size: 15px;
+    }
+
+    .business-list li:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .business-list time {
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .groups {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .group-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      background: #fff;
+      display: grid;
+      gap: 8px;
+    }
+
+    .group-card strong {
+      font-size: 16px;
+    }
+
+    .group-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .group-card a {
+      justify-self: start;
+      margin-top: 4px;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .footer {
+      margin-top: 24px;
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 32px 0;
+      font-size: 14px;
+    }
+
+    .footer h4 {
+      margin: 0 0 10px;
+      color: #fff;
+      font-size: 16px;
+    }
+
+    .footer-grid {
+      display: grid;
+      gap: 28px;
+      grid-template-columns: 1.2fr 1fr 1fr;
+    }
+
+    .footer p {
+      margin: 0;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 1200px) {
+      .header__inner {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 12px 0;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-3,
+      .groups,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero__title {
+        font-size: 28px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        width: min(1600px, calc(100% - 24px));
+      }
+
+      .hero__feature {
+        min-height: 300px;
+        padding: 20px;
+      }
+
+      .hero__title {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <span>中外玩具网（CTOY）— 玩具行业门户 · 潮玩 · 跨境 · 产业链</span>
+      <span>客服：020-38490231（工作日 9:00-17:30）</span>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="logo">CTOY</a>
+      <form class="search" action="#">
+        <input type="text" placeholder="搜索玩具 / 厂家 / 资讯 / 商机" />
+        <button type="submit">搜索</button>
+      </form>
+      <a href="#" class="header__cta">平台入驻</a>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <div class="container">
+      <ul class="nav__list">
+        <li><a class="nav__item active" href="#">首页</a></li>
+        <li><a class="nav__item" href="#">玩具</a></li>
+        <li><a class="nav__item" href="#">潮玩</a></li>
+        <li><a class="nav__item" href="#">跨境新品</a></li>
+        <li><a class="nav__item" href="#">产业</a></li>
+        <li><a class="nav__item" href="#">渠道</a></li>
+        <li><a class="nav__item" href="#">公司</a></li>
+        <li><a class="nav__item" href="#">今日关注</a></li>
+        <li><a class="nav__item" href="#">需求商机</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="section hero">
+      <article class="panel hero__feature">
+        <span class="hero__tag">焦点资讯</span>
+        <h1 class="hero__title">POP FRIENDS 泡饭乐园东莞首店开业，重塑潮玩零售体验</h1>
+        <p class="hero__meta">今日推荐 · 日本亚马逊 3 月热卖玩具榜 TOP10 · 欧洲五国亚马逊潮玩热卖榜 TOP10</p>
+      </article>
+
+      <aside class="panel side-list">
+        <h2 class="section-title">热门资讯 <a href="#">查看更多</a></h2>
+        <article class="news-item">
+          <h4>玩具潮玩新品 | 喜谷子、点盛、胜雄、立成丰……总第54期</h4>
+          <p>新品发布 · 产业动态 · 行业看点</p>
+        </article>
+        <article class="news-item">
+          <h4>跨境新品周报：欧美市场儿童玩具趋势解析</h4>
+          <p>跨境专区 · 选品建议</p>
+        </article>
+        <article class="news-item">
+          <h4>渠道专题：直播电商下玩具品牌增长路径</h4>
+          <p>渠道运营 · 案例复盘</p>
+        </article>
+      </aside>
+    </section>
+
+    <section class="section grid-3">
+      <article class="panel card">
+        <h3 class="section-title">栏目导航</h3>
+        <div class="chips">
+          <span class="chip">玩具选品</span>
+          <span class="chip">新品</span>
+          <span class="chip">潮玩</span>
+          <span class="chip">产业报告</span>
+          <span class="chip">精彩视频</span>
+          <span class="chip">月榜</span>
+          <span class="chip">热门品牌</span>
+        </div>
+      </article>
+
+      <article class="panel card">
+        <h3 class="section-title">需求商机</h3>
+        <ul class="business-list">
+          <li><span>森宝积木 205074-205077 全套</span><time>2026-05-01</time></li>
+          <li><span>抖音/视频号/私域电商支持一件代发</span><time>2026-04-27</time></li>
+          <li><span>长期采购适合儿童的玩具</span><time>2026-04-10</time></li>
+          <li><span>AI 陪伴机器人寻求供应链工厂</span><time>2026-04-06</time></li>
+        </ul>
+      </article>
+
+      <article class="panel card">
+        <h3 class="section-title">加入生意群</h3>
+        <div class="groups">
+          <div class="group-card">
+            <strong>生意交流群</strong>
+            <p>添加微信，邀请入群</p>
+            <a href="#">立即加入</a>
+          </div>
+          <div class="group-card">
+            <strong>IP 对接群</strong>
+            <p>连接授权方与渠道方</p>
+            <a href="#">立即加入</a>
+          </div>
+          <div class="group-card">
+            <strong>潮玩对接群</strong>
+            <p>潮玩供需快速匹配</p>
+            <a href="#">立即加入</a>
+          </div>
+          <div class="group-card">
+            <strong>跨境选品群</strong>
+            <p>海外热卖款快速同步</p>
+            <a href="#">立即加入</a>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>中外玩具网（CTOY.COM.CN）</h4>
+        <p>玩具行业门户网站，覆盖玩具、潮玩、跨境、电商、产业链与商机对接。</p>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <p>电话：020-38490231</p>
+        <p>邮箱：2355507011@qq.com</p>
+      </div>
+      <div>
+        <h4>版权信息</h4>
+        <p>© 1998-2026 中外玩具网版权所有</p>
+        <p>粤ICP备13023376号 · 粤公网安备44010402001252号</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
